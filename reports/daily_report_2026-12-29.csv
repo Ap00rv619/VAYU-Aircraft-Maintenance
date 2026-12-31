@@ -1,0 +1,114 @@
+Aircraft Maintenance Daily Report
+Report Date,2026-12-29
+
+Maintenance Statistics
+Total Records,102
+Open Records,21
+In Progress Records,23
+Closed Records,58
+Overdue Records,20
+
+Maintenance Records
+Aircraft Serial Number,Defect Description,Date Logged,Status,Responsible Technician
+AIR-115,Aircraft engine temperature exceeding normal operating limits.,2026-07-27 13:53,IN_PROGRESS,Technician Four
+AIR-109,Structural inspection identified cracks near the access panel.,2026-09-13 13:33,IN_PROGRESS,Technician Four
+AIR-101,Updated defect description by technician for permission testing,2026-12-14 07:07,OPEN,Technician Two
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-14 07:07,OPEN,Technician Three
+AIR-109,Aircraft electrical power supply showing intermittent fluctuations.,2026-09-22 13:53,CLOSED,Technician One
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-17 19:37,OPEN,Technician Four
+AIR-114,Avionics communication system experiencing signal interruptions.,2026-12-22 13:33,IN_PROGRESS,Technician Five
+AIR-115,Aircraft engine temperature exceeding normal operating limits.,2026-09-27 13:33,OPEN,Technician One
+AIR-107,Brake assembly showing abnormal wear during routine inspection.,2026-12-03 13:33,OPEN,Technician Five
+AIR-111,Navigation display showing intermittent signal interruptions.,2026-08-17 13:53,CLOSED,Technician Five
+AIR-113,Hydraulic pressure dropping below the specified operating range.,2026-12-16 13:33,CLOSED,Technician Three
+AIR-112,Aircraft engine temperature exceeding normal operating limits.,2026-08-20 13:33,IN_PROGRESS,Technician Four
+AIR-TEST-201,Hydraulic pressure fluctuation observed during routine aircraft inspection.,2026-12-25 14:45,OPEN,Technician One
+AIR-113,Avionics communication system experiencing signal interruptions.,2026-08-30 13:33,IN_PROGRESS,Technician One
+AIR-102,Landing gear warning indicator malfunction during system checks.,2026-09-24 13:53,IN_PROGRESS,Technician One
+AIR-102,Aircraft engine temperature exceeding normal operating limits.,2026-08-29 13:33,CLOSED,Technician One
+AIR-105,Cooling system showing reduced airflow during ground operations.,2026-10-22 13:33,OPEN,Technician Five
+AIR-114,Navigation display showing intermittent signal interruptions.,2026-11-22 13:33,CLOSED,Technician Four
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-14 07:06,CLOSED,Technician One
+AIR-111,Avionics communication system experiencing signal interruptions.,2026-09-22 13:33,IN_PROGRESS,Technician Three
+AIR-103,Navigation display showing intermittent signal interruptions.,2026-10-05 13:53,CLOSED,Technician Four
+AIR-107,Avionics communication system experiencing signal interruptions.,2026-07-01 13:33,IN_PROGRESS,Technician Four
+AIR-107,Aircraft electrical power supply showing intermittent fluctuations.,2026-07-19 13:33,OPEN,Technician Four
+AIR-110,Structural inspection identified cracks near the access panel.,2026-09-19 13:33,OPEN,Technician Five
+AIR-104,Fuel system pressure reading inconsistent with normal parameters.,2026-11-24 13:33,OPEN,Technician Five
+AIR-114,Navigation display showing intermittent signal interruptions.,2026-10-15 13:33,IN_PROGRESS,Technician Five
+AIR-115,Structural inspection identified cracks near the access panel.,2026-12-22 13:53,CLOSED,Technician Two
+AIR-106,Brake assembly showing abnormal wear during routine inspection.,2026-12-01 13:53,CLOSED,Technician One
+AIR-115,Aircraft engine temperature exceeding normal operating limits.,2026-11-21 13:53,CLOSED,Technician One
+AIR-113,Fuel system pressure reading inconsistent with normal parameters.,2026-09-14 13:53,CLOSED,Technician Three
+AIR-110,Hydraulic pressure dropping below the specified operating range.,2026-10-17 13:33,OPEN,Technician One
+AIR-112,Avionics communication system experiencing signal interruptions.,2026-10-16 13:33,IN_PROGRESS,Technician Four
+AIR-112,Aircraft engine temperature exceeding normal operating limits.,2026-08-27 13:53,CLOSED,Technician Two
+AIR-102,Fuel system pressure reading inconsistent with normal parameters.,2026-08-01 13:33,IN_PROGRESS,Technician Two
+AIR-103,Brake assembly showing abnormal wear during routine inspection.,2026-11-30 13:33,OPEN,Technician Five
+AIR-108,Hydraulic pressure dropping below the specified operating range.,2026-11-30 13:33,OPEN,Technician Four
+AIR-106,Landing gear warning indicator malfunction during system checks.,2026-09-13 13:33,IN_PROGRESS,Technician Five
+AIR-110,Structural inspection identified cracks near the access panel.,2026-06-28 13:33,CLOSED,Technician Four
+AIR-113,Aircraft engine temperature exceeding normal operating limits.,2026-11-02 13:53,CLOSED,Technician Three
+AIR-106,Fuel system pressure reading inconsistent with normal parameters.,2026-07-02 13:33,CLOSED,Technician Three
+AIR-108,Structural inspection identified cracks near the access panel.,2026-09-11 13:33,OPEN,Technician Four
+AIR-113,Structural inspection identified cracks near the access panel.,2026-11-05 13:33,CLOSED,Technician One
+AIR-113,Fuel system pressure reading inconsistent with normal parameters.,2026-08-09 13:33,OPEN,Technician Three
+AIR-TEST-CLOSED,Temporary test defect for closed record parts validation.,2026-12-25 17:39,CLOSED,Technician One
+AIR-111,Navigation display showing intermittent signal interruptions.,2026-06-28 13:33,CLOSED,Technician Two
+AIR-114,Navigation display showing intermittent signal interruptions.,2026-11-02 13:33,OPEN,Technician Four
+AIR-102,Brake assembly showing abnormal wear during routine inspection.,2026-11-12 13:53,CLOSED,Technician Three
+AIR-112,Aircraft engine temperature exceeding normal operating limits.,2026-08-28 13:33,CLOSED,Technician One
+AIR-115,Fuel system pressure reading inconsistent with normal parameters.,2026-09-01 13:33,CLOSED,Technician One
+AIR-111,Navigation display showing intermittent signal interruptions.,2026-11-03 13:33,IN_PROGRESS,Technician One
+AIR-112,Aircraft electrical power supply showing intermittent fluctuations.,2026-07-20 13:53,CLOSED,Technician Two
+AIR-108,Navigation display showing intermittent signal interruptions.,2026-12-21 13:33,CLOSED,Technician Five
+AIR-102,Hydraulic pressure dropping below the specified operating range.,2026-12-13 13:33,IN_PROGRESS,Technician Five
+AIR-107,Avionics communication system experiencing signal interruptions.,2026-12-13 13:53,CLOSED,Technician Five
+AIR-107,Structural inspection identified cracks near the access panel.,2026-09-29 13:53,CLOSED,Technician Two
+AIR-106,Brake assembly showing abnormal wear during routine inspection.,2026-11-24 13:53,CLOSED,Technician Two
+AIR-110,Hydraulic pressure dropping below the specified operating range.,2026-10-18 13:53,CLOSED,Technician Three
+AIR-110,Aircraft engine temperature exceeding normal operating limits.,2026-08-12 13:53,IN_PROGRESS,Technician Four
+AIR-104,Avionics communication system experiencing signal interruptions.,2026-08-25 13:53,CLOSED,Technician One
+AIR-111,Cooling system showing reduced airflow during ground operations.,2026-11-27 13:33,IN_PROGRESS,Technician Four
+AIR-105,Aircraft engine temperature exceeding normal operating limits.,2026-07-12 13:53,OPEN,Technician Four
+AIR-113,Fuel system pressure reading inconsistent with normal parameters.,2026-11-18 13:33,IN_PROGRESS,Technician Four
+AIR-104,Fuel system pressure reading inconsistent with normal parameters.,2026-08-24 13:33,CLOSED,Technician Three
+AIR-103,Navigation display showing intermittent signal interruptions.,2026-07-03 13:33,CLOSED,Technician One
+AIR-102,Structural inspection identified cracks near the access panel.,2026-10-24 13:53,CLOSED,Technician One
+AIR-103,Brake assembly showing abnormal wear during routine inspection.,2026-07-01 13:33,IN_PROGRESS,Technician One
+AIR-109,Structural inspection identified cracks near the access panel.,2026-07-04 13:33,IN_PROGRESS,Technician One
+AIR-104,Brake assembly showing abnormal wear during routine inspection.,2026-10-01 13:33,OPEN,Technician Three
+AIR-106,Avionics communication system experiencing signal interruptions.,2026-12-09 13:33,IN_PROGRESS,Technician One
+AIR-103,Structural inspection identified cracks near the access panel.,2026-11-17 13:53,CLOSED,Technician Two
+AIR-102,Aircraft electrical power supply showing intermittent fluctuations.,2026-12-03 13:33,CLOSED,Technician One
+AIR-115,Avionics communication system experiencing signal interruptions.,2026-09-12 13:33,IN_PROGRESS,Technician One
+AIR-110,Navigation display showing intermittent signal interruptions.,2026-10-15 13:33,CLOSED,Technician Two
+AIR-115,Aircraft engine temperature exceeding normal operating limits.,2026-09-08 13:53,CLOSED,Technician Three
+AIR-109,Cooling system showing reduced airflow during ground operations.,2026-07-12 13:33,CLOSED,Technician Five
+AIR-109,Navigation display showing intermittent signal interruptions.,2026-11-15 13:33,CLOSED,Technician Four
+AIR-109,Structural inspection identified cracks near the access panel.,2026-12-01 13:53,OPEN,Technician One
+AIR-108,Landing gear warning indicator malfunction during system checks.,2026-07-20 13:33,CLOSED,Technician Five
+AIR-110,Aircraft engine temperature exceeding normal operating limits.,2026-12-13 13:33,CLOSED,Technician Four
+AIR-104,Fuel system pressure reading inconsistent with normal parameters.,2026-09-11 13:33,IN_PROGRESS,Technician Five
+AIR-103,Hydraulic pressure dropping below the specified operating range.,2026-07-20 13:53,CLOSED,Technician Two
+AIR-108,Navigation display showing intermittent signal interruptions.,2026-08-04 13:53,CLOSED,Technician Three
+AIR-105,Fuel system pressure reading inconsistent with normal parameters.,2026-10-11 13:53,CLOSED,Technician Two
+AIR-108,Hydraulic pressure dropping below the specified operating range.,2026-07-07 13:53,CLOSED,Technician Five
+AIR-111,Navigation display showing intermittent signal interruptions.,2026-10-25 13:53,CLOSED,Technician Five
+AIR-107,Aircraft electrical power supply showing intermittent fluctuations.,2026-07-23 13:53,CLOSED,Technician Two
+AIR-110,Avionics communication system experiencing signal interruptions.,2026-07-20 13:53,CLOSED,Technician Five
+AIR-102,Fuel system pressure reading inconsistent with normal parameters.,2026-08-26 13:53,CLOSED,Technician Five
+AIR-114,Brake assembly showing abnormal wear during routine inspection.,2026-10-20 13:53,CLOSED,Technician Three
+AIR-103,Fuel system pressure reading inconsistent with normal parameters.,2026-09-25 13:53,OPEN,Technician Three
+AIR-114,Navigation display showing intermittent signal interruptions.,2026-11-20 13:53,CLOSED,Technician Five
+AIR-115,Landing gear warning indicator malfunction during system checks.,2026-11-13 13:53,CLOSED,Technician Four
+AIR-114,Hydraulic pressure dropping below the specified operating range.,2026-07-28 13:53,CLOSED,Technician Four
+AIR-111,Aircraft engine temperature exceeding normal operating limits.,2026-06-29 13:53,CLOSED,Technician Two
+AIR-112,Hydraulic pressure dropping below the specified operating range.,2026-10-04 13:53,IN_PROGRESS,Technician Four
+AIR-105,Aircraft electrical power supply showing intermittent fluctuations.,2026-08-14 13:53,CLOSED,Technician Five
+AIR-105,Hydraulic pressure dropping below the specified operating range.,2026-09-21 13:53,OPEN,Technician Five
+AIR-106,Navigation display showing intermittent signal interruptions.,2026-09-22 13:53,CLOSED,Technician Three
+AIR-108,Landing gear warning indicator malfunction during system checks.,2026-09-08 13:53,CLOSED,Technician Two
+AIR-115,Fuel system pressure reading inconsistent with normal parameters.,2026-11-03 13:53,CLOSED,Technician Two
+AIR-109,Landing gear warning indicator malfunction during system checks.,2026-10-12 13:53,CLOSED,Technician Four
+AIR-106,Fuel system pressure reading inconsistent with normal parameters.,2026-12-22 13:53,CLOSED,Technician Four

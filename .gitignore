@@ -1,0 +1,38 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Django
+staticfiles/
+media/
+
+# Database and backups
+*.sqlite3
+*.dump
+*.backup
+backups/
+
+# React
+node_modules/
+dist/
+build/
+
+# Generated files
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
+.coverage
+htmlcov/

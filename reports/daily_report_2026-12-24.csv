@@ -1,0 +1,17 @@
+Aircraft Maintenance Daily Report
+Report Date,2026-12-24
+
+Maintenance Statistics
+Total Records,5
+Open Records,4
+In Progress Records,0
+Closed Records,1
+Overdue Records,2
+
+Maintenance Records
+Aircraft Serial Number,Defect Description,Date Logged,Status,Responsible Technician
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-14 07:07,OPEN,Not Assigned
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-14 07:06,CLOSED,Not Assigned
+AIR-101,Hydraulic leakage observed near landing gear assembly.,2026-12-17 19:37,OPEN,Not Assigned
+AIR-Test-101,Hydraulic leakage observed near landing gear assembly.,2026-12-17 19:38,OPEN,Not Assigned
+AIR-101,Updated defect description by technician for permission testing,2026-12-14 07:07,OPEN,Not Assigned
