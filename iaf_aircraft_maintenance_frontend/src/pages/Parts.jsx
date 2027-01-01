@@ -21,16 +21,14 @@ import {
 } from "../components/UI";
 
 export default function Parts() {
-
   const { user } = useAuth();
 
   // Only Admin and Superuser can manage catalogue parts.
-  const role = String(user?.role || "").toUpperCase();
+  const role = String(
+    user?.role || user?.user_role?.name || ""
+  ).toUpperCase();
 
-  const canManageParts = [
-    "SUPERUSER",
-    "ADMIN",
-  ].includes(role);
+  const canManageParts = ["SUPERUSER", "ADMIN"].includes(role);
 
   const [rows, setRows] = useState([]);
   const [busy, setBusy] = useState(true);
@@ -39,9 +37,12 @@ export default function Parts() {
   const [error, setError] = useState("");
   const [show, setShow] = useState(false);
 
-  const [json, setJson] = useState(
-    '{\n  "part_number": "",\n  "name": "",\n  "description": ""\n}'
-  );
+  // Form fields
+  const [form, setForm] = useState({
+    part_number: "",
+    name: "",
+    description: "",
+  });
 
   // Load spare parts inventory.
   const load = async () => {
@@ -62,19 +63,31 @@ export default function Parts() {
     load();
   }, []);
 
-  // Open the Add Part form.
-  const openCreateForm = () => {
-    console.log("Add Part button clicked");
-    console.log("Logged-in user:", user);
-    console.log("User role:", role);
-    console.log("Can manage parts:", canManageParts);
+  // Update form fields.
+  const handleChange = (e) => {
+    const { name, value } = e.target;
 
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+  };
+
+  // Reset form and open modal.
+  const openCreateForm = () => {
     if (!canManageParts) {
       setError("You are not authorised to add spare parts.");
       return;
     }
 
     setError("");
+
+    setForm({
+      part_number: "",
+      name: "",
+      description: "",
+    });
+
     setShow(true);
   };
 
@@ -91,24 +104,25 @@ export default function Parts() {
     setError("");
 
     try {
-      const payload = JSON.parse(json);
+      const payload = {
+        part_number: form.part_number.trim(),
+        name: form.name.trim(),
+        description: form.description.trim(),
+      };
 
       await api.post(endpoints.parts, payload);
 
       setShow(false);
 
-      setJson(
-        '{\n  "part_number": "",\n  "name": "",\n  "description": ""\n}'
-      );
+      setForm({
+        part_number: "",
+        name: "",
+        description: "",
+      });
 
       await load();
-
     } catch (err) {
-      setError(
-        err instanceof SyntaxError
-          ? "Please enter valid JSON."
-          : errorMessage(err)
-      );
+      setError(errorMessage(err));
     } finally {
       setCreating(false);
     }
@@ -174,7 +188,10 @@ export default function Parts() {
         <div
           className="modal-backdrop"
           onMouseDown={(e) => {
-            if (e.target === e.currentTarget && !creating) {
+            if (
+              e.target === e.currentTarget &&
+              !creating
+            ) {
               setShow(false);
             }
           }}
@@ -184,7 +201,7 @@ export default function Parts() {
             onSubmit={create}
           >
             <div className="modal-head">
-              <h2>Create part</h2>
+              <h2>Add spare part</h2>
 
               <button
                 type="button"
@@ -197,15 +214,38 @@ export default function Parts() {
             </div>
 
             <p className="muted">
-              Enter the part number, name and description.
+              Enter the spare part details to add it to the inventory catalogue.
             </p>
 
-            <Field label="Part JSON payload">
+            <Field label="Part number">
+              <input
+                type="text"
+                name="part_number"
+                value={form.part_number}
+                onChange={handleChange}
+                placeholder="e.g. SP-009"
+                required
+              />
+            </Field>
+
+            <Field label="Part name">
+              <input
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                placeholder="e.g. Aircraft Fuel Filter"
+                required
+              />
+            </Field>
+
+            <Field label="Description">
               <textarea
-                className="code-input"
-                rows="10"
-                value={json}
-                onChange={(e) => setJson(e.target.value)}
+                name="description"
+                value={form.description}
+                onChange={handleChange}
+                placeholder="Enter spare part details..."
+                rows="4"
                 required
               />
             </Field>

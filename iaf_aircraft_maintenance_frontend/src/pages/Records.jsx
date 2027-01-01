@@ -10,6 +10,8 @@ import {
   unwrapList,
 } from "../api";
 
+import { useAuth } from "../auth";
+
 import {
   PageHeading,
   Panel,
@@ -22,13 +24,21 @@ import {
 import RecordForm from "./RecordForm";
 
 export default function Records() {
+
+  const { user } = useAuth();
+
+  // Identify the logged-in user's role.
+  const role = user?.role || user?.user_role?.name;
+
+  // Only Admin and Superuser can create records.
+  const canCreateRecord = ["ADMIN", "SUPERUSER"].includes(role);
+
   const [rows, setRows] = useState([]);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
 
   const [search, setSearch] = useState("");
 
-  // Read filters directly from the browser URL.
   const [searchParams, setSearchParams] = useSearchParams();
 
   const status = searchParams.get("status") || "";
@@ -38,7 +48,7 @@ export default function Records() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
 
-  // Load normal records or overdue records depending on the URL.
+  // Load normal records or overdue records.
   const load = useCallback(async () => {
     setBusy(true);
     setError("");
@@ -51,19 +61,20 @@ export default function Records() {
       const response = await api.get(endpoint);
 
       setRows(unwrapList(response.data));
+
     } catch (e) {
       setError(errorMessage(e));
+
     } finally {
       setBusy(false);
     }
   }, [overdueOnly]);
 
-  // Reload whenever the overdue URL filter changes.
   useEffect(() => {
     load();
   }, [load]);
 
-  // Update the URL when the user changes the status dropdown.
+  // Update URL when status dropdown changes.
   const handleStatusChange = (value) => {
     setSearchParams((currentParams) => {
       const nextParams = new URLSearchParams(currentParams);
@@ -74,14 +85,13 @@ export default function Records() {
         nextParams.delete("status");
       }
 
-      // Selecting a normal status exits overdue-only mode.
       nextParams.delete("overdue");
 
       return nextParams;
     });
   };
 
-  // Remove the selected aircraft filter.
+  // Remove aircraft filter.
   const clearAircraftFilter = () => {
     setSearchParams((currentParams) => {
       const nextParams = new URLSearchParams(currentParams);
@@ -90,7 +100,7 @@ export default function Records() {
     });
   };
 
-  // Apply search, status and aircraft filters to records.
+  // Apply search, status and aircraft filters.
   const filtered = useMemo(() => {
     return rows.filter((record) => {
       const query = search.toLowerCase();
@@ -121,7 +131,7 @@ export default function Records() {
     });
   }, [rows, search, status, aircraftFilter]);
 
-  // Close the form and refresh records after saving.
+  // Close form and refresh records after saving.
   const save = async () => {
     setShowForm(false);
     setEditing(null);
@@ -134,16 +144,18 @@ export default function Records() {
         title="Maintenance records"
         subtitle="Register, review and manage aircraft defects."
         action={
-          <button
-            className="primary-button"
-            onClick={() => {
-              setEditing(null);
-              setShowForm(true);
-            }}
-          >
-            <Plus size={17} />
-            New record
-          </button>
+          canCreateRecord ? (
+            <button
+              className="primary-button"
+              onClick={() => {
+                setEditing(null);
+                setShowForm(true);
+              }}
+            >
+              <Plus size={17} />
+              New record
+            </button>
+          ) : null
         }
       />
 
@@ -158,9 +170,11 @@ export default function Records() {
         title={
           overdueOnly
             ? "Overdue maintenance records"
-            : aircraftFilter
-              ? `${aircraftFilter} - Maintenance records`
-              : "Maintenance register"
+            : status === "PENDING_APPROVAL"
+              ? "Pending approval records"
+              : aircraftFilter
+                ? `${aircraftFilter} - Maintenance records`
+                : "Maintenance register"
         }
         subtitle={`${filtered.length} records displayed`}
         action={
@@ -173,7 +187,7 @@ export default function Records() {
           </button>
         }
       >
-        {/* Selected aircraft filter indicator */}
+
         {aircraftFilter && (
           <div
             style={{
@@ -211,7 +225,6 @@ export default function Records() {
           </div>
         )}
 
-        {/* Search and status filters */}
         <div className="filter-row">
           <div className="search-box">
             <Search size={17} />
@@ -230,11 +243,11 @@ export default function Records() {
             <option value="">All statuses</option>
             <option value="OPEN">OPEN</option>
             <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="PENDING_APPROVAL">PENDING_APPROVAL</option>
             <option value="CLOSED">CLOSED</option>
           </select>
         </div>
 
-        {/* Maintenance records table */}
         {busy ? (
           <Loading />
         ) : (
@@ -269,7 +282,6 @@ export default function Records() {
                     : value,
               },
               {
-                // Display actual defect reporting date.
                 key: "date_logged",
                 label: "Reported",
                 render: (value) =>
@@ -282,24 +294,28 @@ export default function Records() {
                 label: "Actions",
                 render: (value, record) => (
                   <div className="table-actions">
+
                     <Link
                       to={`/records/${value}`}
                       className="icon-button"
-                      title="View"
+                      title="View record"
                     >
                       <Eye size={16} />
                     </Link>
 
-                    <button
-                      className="icon-button"
-                      title="Edit"
-                      onClick={() => {
-                        setEditing(record);
-                        setShowForm(true);
-                      }}
-                    >
-                      <Pencil size={16} />
-                    </button>
+                    {record.status !== "PENDING_APPROVAL" && (
+                      <button
+                        className="icon-button"
+                        title="Edit record"
+                        onClick={() => {
+                          setEditing(record);
+                          setShowForm(true);
+                        }}
+                      >
+                        <Pencil size={16} />
+                      </button>
+                    )}
+
                   </div>
                 ),
               },
@@ -310,8 +326,7 @@ export default function Records() {
         )}
       </Panel>
 
-      {/* Create or edit maintenance record */}
-      {showForm && (
+      {showForm && canCreateRecord && (
         <RecordForm
           record={editing}
           onClose={() => {

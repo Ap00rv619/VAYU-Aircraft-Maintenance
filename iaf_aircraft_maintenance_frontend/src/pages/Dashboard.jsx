@@ -8,6 +8,7 @@ import {
   ClipboardList,
   RefreshCw,
   Wrench,
+  Clock,
 } from "lucide-react";
 
 import {
@@ -58,6 +59,7 @@ export default function Dashboard() {
   const [summary, setSummary] = useState(null);
   const [aircraft, setAircraft] = useState([]);
   const [overdue, setOverdue] = useState([]);
+  const [pendingApproval, setPendingApproval] = useState([]);
 
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(true);
@@ -73,23 +75,35 @@ export default function Dashboard() {
       api.get(endpoints.dashboardSummary),
       api.get(endpoints.aircraftStatistics),
       api.get("maintenance-records/overdue/"),
+      api.get("maintenance-records/"),
     ]);
 
-    // Dashboard summary
+    // Dashboard summary.
     if (jobs[0].status === "fulfilled") {
       setSummary(jobs[0].value.data);
     } else {
       setError(errorMessage(jobs[0].reason));
     }
 
-    // Aircraft activity statistics
+    // Aircraft activity statistics.
     if (jobs[1].status === "fulfilled") {
       setAircraft(getList(jobs[1].value.data));
     }
 
-    // Overdue records for the metric card.
+    // Overdue records.
     if (jobs[2].status === "fulfilled") {
       setOverdue(getList(jobs[2].value.data));
+    }
+
+    // Pending approval records.
+    if (jobs[3].status === "fulfilled") {
+      const records = getList(jobs[3].value.data);
+
+      setPendingApproval(
+        records.filter(
+          (record) => record.status === "PENDING_APPROVAL"
+        )
+      );
     }
 
     setBusy(false);
@@ -126,6 +140,10 @@ export default function Dashboard() {
   const chartData = [
     { name: "Open", value: Number(open) },
     { name: "In progress", value: Number(progress) },
+    {
+      name: "Pending approval",
+      value: pendingApproval.length,
+    },
     { name: "Closed", value: Number(closed) },
   ];
 
@@ -156,7 +174,7 @@ export default function Dashboard() {
         <Loading />
       ) : (
         <>
-          {/* Five clickable dashboard cards */}
+          {/* Dashboard metric cards */}
           <div className="metric-grid">
 
             <Metric
@@ -180,7 +198,20 @@ export default function Dashboard() {
               label="In progress"
               value={progress}
               tone="teal"
-              onClick={() => navigate("/records?status=IN_PROGRESS")}
+              onClick={() =>
+                navigate("/records?status=IN_PROGRESS")
+              }
+            />
+
+            {/* Visible to all authorised roles. */}
+            <Metric
+              icon={Clock}
+              label="Pending approval"
+              value={pendingApproval.length}
+              tone="amber"
+              onClick={() =>
+                navigate("/records?status=PENDING_APPROVAL")
+              }
             />
 
             <Metric

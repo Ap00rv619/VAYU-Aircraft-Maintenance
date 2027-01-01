@@ -821,24 +821,84 @@ class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [IsAdminOrSuperUser]
 
 # Dashboard API view
+
+# Dashboard API view
 class DashboardSummaryAPIView(APIView):
 
-    permission_classes = [IsAuthenticated, IsAdminOrSuperUser]
+    # All authenticated users can access their dashboard summary.
+    # Records are filtered according to the user's role.
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        total_records = MaintenanceRecord.objects.count()
-        open_records = MaintenanceRecord.objects.filter(status='OPEN').count()
 
-        in_progress_records = MaintenanceRecord.objects.filter(status='IN_PROGRESS').count()
+        user = request.user
 
-        closed_records = MaintenanceRecord.objects.filter(status='CLOSED').count()
+        # Start with all maintenance records.
+        records = MaintenanceRecord.objects.all()
+
+        # Identify the logged-in user's role.
+        if not hasattr(user, 'user_role'):
+
+            return Response(
+                {'error': 'User role is not assigned.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        role = user.user_role.name
+
+        # ADMIN and SUPERUSER can see all maintenance records.
+        if role in ['SUPERUSER', 'ADMIN']:
+
+            pass
+
+        # TECHNICIAN can see only records assigned to them.
+        elif role == 'TECHNICIAN':
+
+            records = records.filter(
+                responsible_technician__user=user
+            )
+
+        # Reject any unexpected role.
+        else:
+
+            return Response(
+                {'error': 'You do not have permission to access this dashboard.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Calculate dashboard statistics using the filtered records.
+        total_records = records.count()
+
+        open_records = records.filter(
+            status='OPEN'
+        ).count()
+
+        in_progress_records = records.filter(
+            status='IN_PROGRESS'
+        ).count()
+
+        pending_approval_records = records.filter(
+            status='PENDING_APPROVAL'
+        ).count()
+
+        closed_records = records.filter(
+            status='CLOSED'
+        ).count()
 
         return Response({
+
             'total_records': total_records,
+
             'open_records': open_records,
+
             'in_progress_records': in_progress_records,
+
+            'pending_approval_records': pending_approval_records,
+
             'closed_records': closed_records
+
         }, status=status.HTTP_200_OK)
+
 
 # API view to display aircraftwise open, closed, in progress records.
 class AircraftStatisticsAPIView(APIView):
