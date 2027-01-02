@@ -331,7 +331,6 @@ class PartSerializer(serializers.ModelSerializer):
 
 # Serializer for PartsUsed Model.
 
-# Serializer for PartsUsed Model.
 class PartsUsedSerializer(serializers.ModelSerializer):
 
     class Meta:
